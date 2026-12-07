@@ -29,7 +29,7 @@ export default function SideNav({ name, role, counts, logout }: { name: string; 
       <button className="a-btn a-menu-btn" type="button" onClick={() => setOpen(true)} style={{ position: "fixed", top: 12, insetInlineEnd: 12, zIndex: 40 }}>☰ القائمة</button>
       {open && <div onClick={() => setOpen(false)} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,.4)", zIndex: 45 }} />}
       <aside className={"a-side" + (open ? " open" : "")}>
-        <div className="a-brand"><i style={{ overflow: "hidden" }}><img src="/brand-mark.svg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /></i><div><b>لوحة التحكم</b><small>ENTALIQ ENERGY</small></div></div>
+        <div className="a-brand"><i style={{ overflow: "hidden" }}><img src="/brand-mark.svg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} /></i><div><b>لوحة التحكم</b><small>ENTALIQ TECHNOLOGY</small></div></div>
         <nav className="a-nav" style={{ display: "grid", gap: 2 }}>
           {L("/admin", "home", "الرئيسية")}
           {L("/admin/orders", "orders", "الطلبات", counts.orders)}

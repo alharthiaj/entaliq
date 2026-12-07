@@ -17,7 +17,7 @@ export default function Footer({ lang, store }: { lang: Lang; store: StoreSettin
       </div></div>
       <div className="wrap foot">
         <div>
-          <Link className="logo" href="/" aria-label={name}><Wordmark nameEn={store.nameEn} /></Link>
+          <Link className="logo" href="/" aria-label={name}><Wordmark name={name} /></Link>
           <p>{tr.about}</p>
           <div className="certs">
             {store.cr && <span>{tr.cr}: <bdi className="num">{store.cr}</bdi></span>}

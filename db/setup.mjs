@@ -119,7 +119,7 @@ else if (!(await q("SELECT 1 FROM categories LIMIT 1")).rowCount) {
 }
 
 const defaults = {
-  store: { nameAr: "انطلق للطاقة", nameEn: "Entaliq Energy", phone: "+966 55 335 5395", whatsapp: "", email: "info@entaliq-store.com", addressAr: "الرياض، المملكة العربية السعودية", addressEn: "Riyadh, Saudi Arabia", hoursAr: "السبت – الخميس: ٩ ص – ١٠ م · الجمعة: مغلق", hoursEn: "Sat – Thu: 9am – 10pm · Friday: closed", cr: "", vatNo: "", x: "", instagram: "", snapchat: "", tiktok: "" },
+  store: { nameAr: "انطلق للتقنية", nameEn: "Entaliq Technology", phone: "+966 55 335 5395", whatsapp: "", email: "info@entaliq-store.com", addressAr: "الرياض، المملكة العربية السعودية", addressEn: "Riyadh, Saudi Arabia", hoursAr: "السبت – الخميس: ٩ ص – ١٠ م · الجمعة: مغلق", hoursEn: "Sat – Thu: 9am – 10pm · Friday: closed", cr: "", vatNo: "", x: "", instagram: "", snapchat: "", tiktok: "" },
   shipping: { flat: 25, freeOver: 500, codFee: 15, cities: ["الرياض","جدة","مكة المكرمة","المدينة المنورة","الدمام","الخبر","الظهران","الطائف","تبوك","بريدة","أبها","خميس مشيط","حائل","جازان","نجران","الجبيل","ينبع","الأحساء"] },
   payments: { card: true, cod: true, bank: true, bankName: "", iban: "", holder: "" },
   banners: { sideA: await image("h_ltower"), sideB: await image("h_pro16"), sideATitleAr: "أجهزة الألعاب", sideATitleEn: "Gaming rigs", sideATextAr: "Legion و Alienware و OMEN", sideATextEn: "Legion, Alienware and OMEN", sideALink: "/category/gaming", sideBTitleAr: "لابتوبات الأعمال", sideBTitleEn: "Business laptops", sideBTextAr: "ThinkPad و EliteBook و Dell Pro", sideBTextEn: "ThinkPad, EliteBook and Dell Pro", sideBLink: "/category/laptops?sub=business" },
@@ -129,8 +129,27 @@ for (const [k, v] of Object.entries(defaults)) await q("INSERT INTO settings (ke
 await q(`UPDATE settings SET value=jsonb_set(value,'{email}','"info@entaliq-store.com"') WHERE key='store' AND value->>'email'='info@entaliq.com.sa'`);
 await q(`UPDATE settings SET value=jsonb_set(value,'{phone}','"+966 55 335 5395"') WHERE key='store' AND value->>'phone'='+966 5X XXX XXXX'`);
 
+// Rename the previous storefront brand without resetting other store settings.
+await q(`
+  UPDATE settings SET value=jsonb_set(value, '{nameAr}', to_jsonb($2::text))
+  WHERE key='store' AND value->>'nameAr'=$1
+`, ["انطلق للطاقة", defaults.store.nameAr]);
+await q(`
+  UPDATE settings SET value=jsonb_set(value, '{nameEn}', to_jsonb($2::text))
+  WHERE key='store' AND lower(value->>'nameEn')=lower($1)
+`, ["Entaliq Energy", defaults.store.nameEn]);
+
 const pages = JSON.parse(fs.readFileSync(path.join(here, "pages.json"), "utf8"));
 for (const p of pages) await q("INSERT INTO pages (slug,title_ar,title_en,body_ar,body_en) VALUES ($1,$2,$3,$4,$5) ON CONFLICT (slug) DO NOTHING", p);
+await q(`
+  UPDATE pages SET
+    title_ar=replace(title_ar, $1, $2),
+    body_ar=replace(body_ar, $1, $2),
+    title_en=regexp_replace(title_en, $3, $4, 'gi'),
+    body_en=regexp_replace(body_en, $3, $4, 'gi')
+  WHERE strpos(title_ar, $1)>0 OR strpos(body_ar, $1)>0
+    OR title_en ~* $3 OR body_en ~* $3
+`, ["انطلق للطاقة", defaults.store.nameAr, "Entaliq Energy", defaults.store.nameEn]);
 
 await db.end();
 console.log("Setup complete");

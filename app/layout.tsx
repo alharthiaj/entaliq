@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const lang = getLang();
   const store = await getStore().catch(() => null);
-  const name = store ? (lang === "ar" ? store.nameAr : store.nameEn) : "Entaliq Energy";
+  const name = store ? (lang === "ar" ? store.nameAr : store.nameEn) : "Entaliq Technology";
   return {
     metadataBase: new URL(siteUrl()),
     title: { default: lang === "ar" ? `${name} | لابتوب وكمبيوتر وألعاب وشاشات` : `${name} | Laptops, PCs, Gaming & Monitors`, template: `%s | ${name}` },

@@ -55,7 +55,7 @@ export default async function Login({ searchParams }: { searchParams: { e?: stri
   return (
     <div className="login">
       <form action={login}>
-        <div className="a-brand" style={{ borderColor: "var(--a-line)", color: "var(--a-ink)" }}><i><img src="/brand-mark.svg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: 10 }} /></i><div><b style={{ color: "var(--a-ink)" }}>لوحة التحكم</b><small>انطلق للطاقة</small></div></div>
+        <div className="a-brand" style={{ borderColor: "var(--a-line)", color: "var(--a-ink)" }}><i><img src="/brand-mark.svg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: 10 }} /></i><div><b style={{ color: "var(--a-ink)" }}>لوحة التحكم</b><small>انطلق للتقنية</small></div></div>
         <h1>تسجيل الدخول</h1>
         {searchParams.e && <div className="a-msg bad">{searchParams.e === "locked" ? "محاولات كثيرة. حاول بعد ١٠ دقائق." : "البريد أو كلمة المرور غير صحيحة."}</div>}
         <label className="a-f">البريد الإلكتروني<input name="email" type="email" autoComplete="username" dir="ltr" required /></label>

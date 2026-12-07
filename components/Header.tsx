@@ -10,7 +10,7 @@ import type { Sub } from "@/lib/types";
 type Cat = { slug: string; name_ar: string; name_en: string; subs: Sub[] };
 type Feat = Record<string, { slug: string; name: string; image: string; price: number } | undefined>;
 
-export default function Header({ storeName, storeNameEn, cats, feat, freeOver }: { storeName: string; storeNameEn: string; cats: Cat[]; feat: Feat; freeOver: number }) {
+export default function Header({ storeName, cats, feat, freeOver }: { storeName: string; cats: Cat[]; feat: Feat; freeOver: number }) {
   const { lang, count, wish, setOpen } = useCart();
   const tr = useT();
   const router = useRouter();
@@ -47,7 +47,7 @@ export default function Header({ storeName, storeNameEn, cats, feat, freeOver }:
 
       <header className="main">
         <div className="wrap hrow">
-          <Link className="logo" href="/" aria-label={storeName}><Wordmark nameEn={storeNameEn} /></Link>
+          <Link className="logo" href="/" aria-label={storeName}><Wordmark name={storeName} /></Link>
           <button className="allcats" id="allcats" type="button" aria-expanded={!!mega} onClick={() => setMega(mega ? null : cats[0]?.slug ?? null)}>
             <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg><span className="t">{tr.allCats}</span>
           </button>

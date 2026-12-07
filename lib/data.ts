@@ -11,7 +11,7 @@ export async function setSetting(key: string, value: unknown) {
   await q("INSERT INTO settings (key,value) VALUES ($1,$2) ON CONFLICT (key) DO UPDATE SET value=EXCLUDED.value", [key, JSON.stringify(value)]);
 }
 
-export const defaultStore: StoreSettings = { nameAr: "انطلق للطاقة", nameEn: "Entaliq Energy", phone: "", whatsapp: "", email: "", addressAr: "", addressEn: "", hoursAr: "", hoursEn: "", cr: "", vatNo: "", x: "", instagram: "", snapchat: "", tiktok: "" };
+export const defaultStore: StoreSettings = { nameAr: "انطلق للتقنية", nameEn: "Entaliq Technology", phone: "", whatsapp: "", email: "", addressAr: "", addressEn: "", hoursAr: "", hoursEn: "", cr: "", vatNo: "", x: "", instagram: "", snapchat: "", tiktok: "" };
 export const defaultShipping: ShippingSettings = { flat: 25, freeOver: 500, codFee: 15, cities: [] };
 export const defaultPayments: PaymentSettings = { card: true, cod: true, bank: true, bankName: "", iban: "", holder: "" };
 export const defaultBanners: BannerSettings = { sideA: null, sideB: null, sideATitleAr: "", sideATitleEn: "", sideATextAr: "", sideATextEn: "", sideALink: "/", sideBTitleAr: "", sideBTitleEn: "", sideBTextAr: "", sideBTextEn: "", sideBLink: "/" };

@@ -15,7 +15,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
   for (const p of top) if (p.category_slug && !feat[p.category_slug]) feat[p.category_slug] = { slug: p.slug, name: lang === "ar" ? p.name_ar : p.name_en, image: img(p.images[0]), price: p.price };
   return (
     <CartProvider lang={lang} shipping={{ flat: shipping.flat, freeOver: shipping.freeOver, codFee: shipping.codFee }}>
-      <Header storeName={lang === "ar" ? store.nameAr : store.nameEn} storeNameEn={store.nameEn} freeOver={shipping.freeOver}
+      <Header storeName={lang === "ar" ? store.nameAr : store.nameEn} freeOver={shipping.freeOver}
         cats={cats.map((c) => ({ slug: c.slug, name_ar: c.name_ar, name_en: c.name_en, subs: c.subs }))} feat={feat} />
       <main className="wrap" id="top">{children}</main>
       <Footer lang={lang} store={store} />
